@@ -1,0 +1,12 @@
+{
+  "name": "coldflow",
+  "version": "1.0.0",
+  "description": "Warm outreach to Indian startup founders: profile matching, email drafts, tracker, and a founder-email verification pilot.",
+  "scripts": {
+    "verify": "node verify.js",
+    "batch": "node batch.js",
+    "server": "node server.js"
+  },
+  "dependencies": { "nodemailer": "^6.9.0" },
+  "engines": { "node": ">=18" }
+}

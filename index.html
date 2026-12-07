@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coldflow – warm outreach to Indian startups</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4efe6;--card:#fbf8f1;--tx:#171512;--mut:#6f685c;--bd:#ded6c6;--ac:#b8431f;--acx:#fff;--ok:#1d6b57;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14110f;--card:#1d1916;--tx:#efe9dd;--mut:#a39a8a;--bd:#352f28;--ac:#ee7a50;--acx:#14110f;--ok:#4fb597;--bad:#f2887f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14110f;--card:#1d1916;--tx:#efe9dd;--mut:#a39a8a;--bd:#352f28;--ac:#ee7a50;--acx:#14110f;--ok:#4fb597;--bad:#f2887f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;margin:0}h1{font-size:clamp(28px,6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 8px}h1 em{color:var(--ac)}h2{font-size:20px;margin-bottom:8px}h3{font-size:17px}
+.eb{font-size:12px;letter-spacing:.14em;color:var(--mut)}.mut{color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}nav button{padding:8px 13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font:inherit}nav button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}textarea{min-height:120px;resize:vertical}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.b{padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--acx);cursor:pointer;font:inherit;text-decoration:none;display:inline-block}.b.g{background:transparent;color:var(--ac)}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.g2{grid-template-columns:1fr}}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--bd);margin:2px 4px 2px 0;cursor:default}.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}.chip.s{cursor:pointer}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.hide{display:none}.card{cursor:pointer}.card:hover{border-color:var(--ac)}
+</style></head><body><div class="w">
+<div class="eb">COLDFLOW · WARM OUTREACH FOR INDIAN STARTUPS</div>
+<h1>Reach the founders you'd <em>actually</em> want to work for.</h1>
+<p class="mut">Add your background, get a ranked list of founders with the reason each is relevant, review a personal email, test-send it to yourself, and track what happens. Nothing here emails a real founder.</p>
+<nav id="nav"></nav>
+
+<section id="v-profile">
+ <div class="c"><h2>1. Your background</h2>
+  <textarea id="cv" placeholder="Paste your CV text or a short bio..."></textarea>
+  <div class="r" style="margin-top:8px"><button class="b" id="ext">Extract facts</button><button class="b g" id="sample">Load sample CV</button><label class="b g" style="margin:0;cursor:pointer">Upload .txt<input type="file" id="file" accept=".txt,text/plain" class="hide"></label></div></div>
+ <div class="c"><h2>What we understood <span class="mut">(edit anything)</span></h2>
+  <div class="g2"><div><label>Name</label><input id="pn"></div><div><label>Your own email (test sends go here)</label><input id="pe" type="email"></div>
+  <div><label>Education (comma separated)</label><input id="ps"></div><div><label>Past companies</label><input id="pc"></div></div>
+  <label>Skills</label><input id="pk"><label>Interests and preferred cities (tap)</label><div id="sec"></div></div>
+ <button class="b" id="go">Find people →</button>
+</section>
+
+<section id="v-people" class="hide"><div id="plist"></div><div id="pdet" class="hide"></div></section>
+
+<section id="v-email" class="hide"><div class="c" id="em"></div></section>
+
+<section id="v-track" class="hide"><div class="c sc"><h2>Outreach tracker</h2><table id="tt"></table></div></section>
+
+<section id="v-db" class="hide">
+ <div class="c"><h2>Startup database</h2><p class="mut" id="dbn"></p><div class="r"><button class="b g" id="dl">Download CSV</button></div>
+  <div class="sc"><table id="dbt"></table></div></div>
+ <div class="c"><h2>Founder email method</h2>
+  <p class="mut">Candidates come from pattern priors (<code>first@</code>, <code>first.last@</code>, <code>flast@</code>...). One confirmed address at a company reveals its pattern for everyone there. Verification (separate <code>verify.js</code>) checks MX records and asks the mail server whether each mailbox exists, and flags catch-all domains as unverifiable. Results are probabilities, and every address in this app is labelled unverified.</p></div>
+</section>
+</div>
+<script>
+// Seed list (AI-assisted shortlist). Founders and domains MUST be verified against company sites or LinkedIn.
+const DB=[{"n":"Bluecopa","d":"bluecopa.com","hub":"Hyderabad","sec":"AI Finance & Workflow Automation","f":["Satya Prakash Buddhavarapu","Raghavendra Reddy","Nilotpal Chanda"],"v":1},{"n":"TurboHire","d":"turbohire.co","hub":"Hyderabad","sec":"AI Hiring & Workflow Automation","f":["Abhishek Kabra","Deepak Agrawal"],"v":1},{"n":"SignalX","d":"signalx.ai","hub":"Hyderabad","sec":"AI Risk & Document Intelligence","f":["Manikanta Reddy","Prashant Kumar"]},{"n":"Cognida.ai","d":"cognida.ai","hub":"Hyderabad","sec":"Enterprise AI & Data Engineering","f":["Feroze Mohammed","Gopalakrishna Kuppuswamy","Abid Mohammed"],"v":1},{"n":"Aganitha","d":"aganitha.ai","hub":"Hyderabad","sec":"AI & Computational R&D","f":["Prasad Chodavarapu","Vikram Duvvoori","Ramarao Kanneganti"]},{"n":"Darwinbox","d":"darwinbox.com","hub":"Hyderabad","sec":"Enterprise HR SaaS","f":["Jayant Paleti","Rohit Chennamaneni","Chaitanya Peddi"]},{"n":"MARUT Drones","d":"marutdrones.com","hub":"Hyderabad","sec":"Drones & Applied Computer Vision","f":["Prem Kumar Vislawath","Suraj Peddi","Sai Kumar Chinthala"],"v":1},{"n":"3rdFlix (Practically)","d":"3rdflix.com","hub":"Hyderabad","sec":"3D, Vision & Interactive Tech","f":["Sivakumar Jampana","Subbaraju Pericherla"]},{"n":"Sarvam AI","d":"sarvam.ai","hub":"Bengaluru","sec":"Full-Stack AI & Conversational Agents","f":["Vivek Raghavan","Pratyush Kumar"]},{"n":"Rowboat Labs","d":"rowboatlabs.com","hub":"Bengaluru","sec":"AI Coworker & Agentic Workflows","f":["Aarush Mehrotra","Rohan Gupta"],"w":"Founder name spelling needs confirming"},{"n":"Atomicwork","d":"atomicwork.com","hub":"Bengaluru","sec":"AI ITSM & Workflow Automation","f":["Vijay Rayapati","Kiran Darisi","Parsuram Vijayasankar"],"v":1},{"n":"SpotDraft","d":"spotdraft.com","hub":"Bengaluru","sec":"AI Contract & Workflow SaaS","f":["Shashank Bijapur","Madhav Bhagat"]},{"n":"Zluri","d":"zluri.com","hub":"Bengaluru","sec":"SaaS & Access Management","f":["Chaithanya Yembari","Ritish Puttaparthi","Sethu Meenakshisundaram"]},{"n":"Appsmith","d":"appsmith.com","hub":"Bengaluru","sec":"Internal Tools & Workflow Platform","f":["Abhishek Nayak","Arpit Mohan","Nikhil Nandagopal"]},{"n":"Hasura","d":"hasura.io","hub":"Bengaluru","sec":"API & Data Infrastructure","f":["Tanmai Gopal","Rajoshi Ghosh"]},{"n":"HyperVerge","d":"hyperverge.co","hub":"Bengaluru","sec":"AI Verification & Vision","f":["Kedar Kulkarni","Sandeep Kannan"]},{"n":"Simplismart","d":"simplismart.ai","hub":"Bengaluru","sec":"AI Inference & Model Infrastructure","f":["Amritanshu Jain","Devansh Taparia"]},{"n":"Yellow.ai","d":"yellow.ai","hub":"Bengaluru","sec":"Conversational & Agentic AI","f":["Raghu Ravinutala","Jaya Kishore Reddy","Rashid Khan"]},{"n":"OpenBenchmarks","d":"openbenchmarks.ai","hub":"Remote (India)","sec":"AI Agent Evals & Backend","f":["Fenil Suchak"]},{"n":"Composio","d":"composio.dev","hub":"Bengaluru","sec":"AI Agent Tooling & Integrations","f":["Soham Ganatra","Karan Vaidya"],"v":1},{"n":"Portkey","d":"portkey.ai","hub":"Bengaluru","sec":"AI Gateway & Observability","f":["Ayush Garg","Rohit Agarwal"]},{"n":"Clueso","d":"clueso.io","hub":"Bengaluru","sec":"AI Product & Workflow SaaS","f":["Neelabja Chatterjee","Akash Anand"]},{"n":"Rocketium","d":"rocketium.com","hub":"Bengaluru","sec":"Creative Automation & SaaS","f":["Anand Chowdhary","Satej Sirur"]},{"n":"MoEngage","d":"moengage.com","hub":"Bengaluru","sec":"Customer Engagement & Automation","f":["Raviteja Dodda","Yashwanth Kumar"]},{"n":"LeadSquared","d":"leadsquared.com","hub":"Bengaluru","sec":"CRM & Sales Automation","f":["Nilesh Patel","Prashant Singh","Sudhakar Gorti"]},{"n":"Kaagaz","d":"kaagaz.app","hub":"Remote (India)","sec":"SMB Workflow & Document SaaS","f":["Gaurav Gahlot","Snehil Khanor"]},{"n":"Craze","d":"craze.ai","hub":"Remote (India)","sec":"AI Creative Agent & Media","f":["Rishabh Jain"]},{"n":"Result","d":"result.co","hub":"Remote (India)","sec":"AI Founder Operations & Agents","f":["Anirudh Agarwal"]},{"n":"Juspay","d":"juspay.in","hub":"Bengaluru","sec":"Payments & Backend Infrastructure","f":["Vimal Kumar","Sheetal Lalwani","Ramanathan RV"]},{"n":"Whatfix","d":"whatfix.com","hub":"Bengaluru","sec":"Digital Adoption & Enterprise SaaS","f":["Khadim Batti","Vara Kumar Namburu"]},{"n":"Clear","d":"clear.in","hub":"Bengaluru","sec":"Fintech & Compliance SaaS","f":["Archit Gupta","Srivatsan Chari","Ankit Solanki"]},{"n":"Nanonets","d":"nanonets.com","hub":"Bengaluru","sec":"AI Document & Workflow Automation","f":["Sarthak Jain","Prathamesh Juvatkar"]},{"n":"Entropik","d":"entropik.io","hub":"Bengaluru","sec":"AI Analytics & Behavioral Tech","f":["Ranjan Kumar","Bharat Singh"]},{"n":"Fireflies.ai","d":"fireflies.ai","hub":"Bengaluru","sec":"AI Meeting & Workflow Assistant","f":["Krish Ramineni","Sam Udotong"]},{"n":"Postman","d":"postman.com","hub":"Bengaluru","sec":"API Development & Collaboration","f":["Abhinav Asthana","Ankit Sobti","Abhijit Kane"]},{"n":"Bizom","d":"bizom.in","hub":"Bengaluru","sec":"Retail & Field Operations SaaS","f":["Lalit Bhise"]},{"n":"Cloudphysician","d":"cloudphysician.net","hub":"Bengaluru","sec":"Connected Care & Operations SaaS","f":["Dhruv Joshi","Dileep Raman","Dhruv Sud"]},{"n":"Peoplebox","d":"peoplebox.ai","hub":"Bengaluru","sec":"AI Talent & Workflow SaaS","f":["Anshuman Das","Nakul Saxena"]},{"n":"Scrut Automation","d":"scrut.io","hub":"Bengaluru","sec":"Cloud Security & Compliance Automation","f":["Aayush Ghosh Choudhury","Pranav Mendiratta"]},{"n":"Emergent","d":"emergent.sh","hub":"Bengaluru","sec":"AI Software Generation & Agents","f":["Mukund Jha","Madhav Jha"]},{"n":"Gnani.ai","d":"gnani.ai","hub":"Bengaluru","sec":"Voice AI & Enterprise Automation","f":["Ganesh Gopalan","Ananth Nagaraj"]}];
+const INT={"AI & agents":/\b(ai|agent|agents|agentic|llm|conversational)\b/i,"Workflow automation":/\b(workflow|automation)\b/i,"Fintech & payments":/\b(fintech|payments|finance)\b/i,"Developer tools & APIs":/\b(api|developer|tools|infrastructure|inference|integrations)\b/i,"Computer vision":/\b(vision|drones|verification)\b/i,"HR & hiring":/\b(hiring|hr|talent)\b/i,"Compliance & security":/\b(compliance|security|access)\b/i,"B2B SaaS":/\bsaas\b/i};
+const HUBS=["Hyderabad","Bengaluru","Remote (India)"];
+const KW={python:["ai","data","vision","inference"],"machine learning":["ai","vision","inference","analytics"],llm:["ai","agent","conversational"],nlp:["conversational","document","voice"],backend:["api","infrastructure","workflow","saas","payments"],apis:["api","integrations","infrastructure"],sql:["data","crm","analytics"],"computer vision":["vision","drones"],react:["saas","product","tools"],"full-stack":["saas","product","workflow"],payments:["payments","fintech"],cloud:["cloud","infrastructure"],data:["data","analytics"],product:["saas","product"],java:["infrastructure","payments"],docker:["infrastructure","security"],salesforce:["crm","workflow"],"spring boot":["api","infrastructure","saas"]};
+const SK=["python","java","javascript","typescript","react","node","sql","machine learning","nlp","llm","data","analytics","product","design","marketing","operations","finance","backend","mobile","apis","cloud","payments","growth","sales","computer vision","full-stack","docker","spring boot","salesforce"];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let P={name:"",email:"",schools:[],companies:[],skills:[],sectors:[]},T={},cv="";
+try{const r=JSON.parse(localStorage.getItem("cf4")||"{}");P=r.P||P;T=r.T||T;cv=r.cv||""}catch(e){}
+const save=()=>{try{localStorage.setItem("cf4",JSON.stringify({P,T,cv}))}catch(e){}};
+const people=DB.flatMap((s,i)=>s.f.filter(n=>n!=="Founding Team").map((n,j)=>({id:i+"-"+j,s,f:{n,r:"Founder",bg:[]}})));
+const tabs=[["profile"," Profile"],["people"," People"],["email"," Email"],["track"," Tracker"],["db","Database"]];
+$("nav").innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+function show(t){tabs.forEach(x=>$("v-"+x[0]).classList.toggle("hide",x[0]!==t));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ if(t==="people")rank();if(t==="email")drawEmail();if(t==="track")drawTrack()}
+$("nav").onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+
+// 1. profile extraction (rule based, runs offline; an LLM via Ollama can replace it)
+function extract(t){
+ const lines=t.split("\n").map(x=>x.trim()).filter(Boolean),low=t.toLowerCase();
+ P.name=lines[0]&&lines[0].length<40?lines[0]:P.name;
+ const em=t.match(/[\w.+-]+@[\w-]+\.[\w.]+/);if(em)P.email=em[0];
+ P.schools=[...new Set((t.match(/\b(?:IIT|IIIT|NIT|IIM|BITS)[ -]?[A-Z][a-z]+|\bStanford\b/g)||[]).map(x=>x.trim()))];
+ P.skills=SK.filter(k=>low.includes(k));
+ const emp=new Set();
+ (t.match(/(?:\bat|@)\s+([A-Z][\w&.]+(?:\s[A-Z][\w&.]+)?)/g)||[]).forEach(m=>emp.add(m.replace(/^(at|@)\s+/,"")));
+ P.companies=[...emp];P.sectors=[...Object.keys(INT).filter(k=>INT[k].test(t)),...HUBS.filter(h=>low.includes(h.toLowerCase()))];save();fill()}
+function fill(){$("pn").value=P.name;$("pe").value=P.email;$("ps").value=P.schools.join(", ");$("pc").value=P.companies.join(", ");$("pk").value=P.skills.join(", ");
+ $("sec").innerHTML=[...Object.keys(INT),...HUBS].map(s=>`<span class="chip s${P.sectors.includes(s)?" on":""}" data-s="${s}">${s}</span>`).join("")}
+const list=v=>v.split(",").map(x=>x.trim()).filter(Boolean);
+[["pn","name",0],["pe","email",0],["ps","schools",1],["pc","companies",1],["pk","skills",1]].forEach(([id,k,l])=>$(id).oninput=()=>{P[k]=l?list($(id).value.toLowerCase()===""?"":$(id).value):$(id).value;if(k==="skills")P.skills=P.skills.map(x=>x.toLowerCase());save()});
+$("sec").onclick=e=>{const s=e.target.dataset.s;if(!s)return;P.sectors=P.sectors.includes(s)?P.sectors.filter(x=>x!==s):[...P.sectors,s];save();fill()};
+$("ext").onclick=()=>{cv=$("cv").value;extract(cv)};
+$("sample").onclick=()=>{$("cv").value="srinivas sayinni\nsrinivassayinni@example.com\nCMR Institute of Technology, B.Tech Computer Science, 2026\nExperience:Software Engineer specializing in Full-Stack Development & Ai-driven Automation \nProjects: Automob Mechanic - Car Service Booking Platform , Agentforce — Pedal Pro Rentals, YOLO-ESCA: AI Vision Safety Compliance System .\nInterests: fintech,Full Stack, AI agents, workflow automation. Based in Hyderabad."};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("cv").value=r.result;cv=r.result;extract(cv)};r.readAsText(f)};
+$("go").onclick=()=>show("people");
+
+// 2. matching and ranking: every point comes from a stated, checkable fact
+function score(p){const {s,f}=p;let sc=0,why=[];
+ const hit=Object.keys(INT).filter(k=>P.sectors.includes(k)&&INT[k].test(s.sec));
+ if(hit.length){sc+=3*hit.length;why.push({u:`You want ${hit[0]}; ${s.n} works on ${s.sec}.`,e:`I'm especially interested in ${hit[0].toLowerCase()}.`})}
+ if(P.sectors.includes(s.hub)){sc+=1.5;why.push({u:`${s.n} is in ${s.hub}, one of your preferred places.`,e:`I'd love to work in ${s.hub}.`})}
+ const sk=P.skills.filter(k=>(KW[k]||[k]).some(w=>new RegExp("\\b"+w,"i").test(s.sec)));
+ if(sk.length){sc+=1.5*sk.length;why.push({u:`Your skills (${sk.join(", ")}) fit ${s.n}'s focus: ${s.sec}.`,e:`I work with ${sk.join(", ")}, which is close to what ${s.n} builds.`})}
+ f.bg.forEach(b=>{const bl=b.toLowerCase(),ex=P.schools.find(x=>bl.startsWith(x.toLowerCase()));
+  if(ex){sc+=5;why.unshift({u:`You both studied at ${ex}.`,e:`We both studied at ${ex}.`})}
+  else if(/^iit/.test(bl)&&P.schools.some(x=>/^iit/i.test(x))){sc+=2;why.unshift({u:`You both went to an IIT (${b}).`,e:`I noticed we both went to an IIT.`})}
+  else if(P.companies.some(c=>c.toLowerCase()===bl)){sc+=4;why.unshift({u:`You both worked at ${b}.`,e:`I noticed we both worked at ${b}.`})}});
+ return{sc,why}}
+let ranked=[];
+function rank(){ranked=people.map(p=>({...p,...score(p)})).sort((a,b)=>b.sc-a.sc);const mx=Math.max(ranked[0].sc,1);
+ $("pdet").classList.add("hide");$("plist").classList.remove("hide");
+ $("plist").innerHTML=`<p class="mut">${ranked.length} founders ranked for ${esc(P.name||"you")}. Tap one to see their profile.</p>`+ranked.map((p,i)=>`<div class="c card" data-i="${i}"><div class="r"><h3>${esc(p.f.n)}</h3>${p.s.v?'<span class="chip on">cross-checked</span>':'<span class="chip">unverified</span>'}<span class="mut">${esc(p.f.r)}, ${esc(p.s.n)} · ${esc(p.s.sec)} · ${esc(p.s.hub)}</span></div><div class="bar"><i style="width:${Math.round(p.sc/mx*100)}%"></i></div><div class="mut">${p.why.length?esc(p.why[0].u):"No strong overlap yet. Add skills or sectors on the Profile tab."}</div></div>`).join("")}
+$("plist").onclick=e=>{const c=e.target.closest(".card");if(c)detail(+c.dataset.i)};
+
+// 3. profile view with email candidates (always unverified here)
+const PAT=[["first",22,f=>f],["first.last",35,(f,l)=>f+"."+l],["flast",14,(f,l)=>f[0]+l],["firstlast",10,(f,l)=>f+l],["first_last",3,(f,l)=>f+"_"+l]];
+const nm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z\s]/g,"").trim().split(/\s+/);
+function cands(p){const n=nm(p.f.n),f=n[0],l=n[n.length-1],t=PAT.reduce((a,x)=>a+x[1],0);return PAT.map(x=>({pat:x[0],email:x[2](f,l)+"@"+p.s.d,pr:Math.round(x[1]/t*100)})).sort((a,b)=>b.pr-a.pr)}
+function detail(i){const p=ranked[i];$("plist").classList.add("hide");$("pdet").classList.remove("hide");
+ $("pdet").innerHTML=`<div class="c"><button class="b g" id="back">← Back</button><h2 style="margin-top:12px">${esc(p.f.n)}</h2><div class="mut">${esc(p.f.r)} at ${esc(p.s.n)} · ${esc(p.s.hub)}</div>
+ <p>${esc(p.s.sec)}</p><p>${p.s.v?'<span class="chip on">cross-checked</span>':'<span class="chip">unverified</span>'}${p.s.w?` <span class="mut">${esc(p.s.w)}</span>`:""}${p.s.v?"":` <span class="mut">Confirm the founder and domain before any real use.</span>`}</p><div>${p.f.bg.length?p.f.bg.map(b=>`<span class="chip">${esc(b)}</span>`).join(""):'<span class="mut">No background facts recorded yet.</span>'}</div>
+ <h3 style="margin-top:14px">Why this person</h3>${p.why.length?"<ul>"+p.why.map(w=>`<li>${esc(w.u)}</li>`).join("")+"</ul>":'<p class="mut">No shared facts found, so the email will stay generic.</p>'}
+ <h3>Likely email (unverified guesses)</h3>${cands(p).slice(0,3).map(c=>`<div><code>${esc(c.email)}</code> <span class="mut">${c.pr}% pattern prior</span></div>`).join("")}
+ <p class="mut">Confirm with verify.js before any real use. This app never sends to these addresses.</p><button class="b" id="dr">Draft email →</button></div>`;
+ $("back").onclick=rank;$("dr").onclick=()=>{mk(p);show("email")}}
+
+// 4. emails (intro, follow-up, thank-you): built only from facts above, fully editable
+const TY={intro:"Intro",follow:"Follow-up (day 7)",thanks:"Thank-you (after chat)"},AFTER={intro:"contacted",follow:"followed up",thanks:"thanked"};
+let curId=null,curTy="intro";
+const getP=id=>{const p=people.find(x=>x.id===id);return{...p,...score(p)}};
+function tpl(p,ty){const first=p.f.n.split(" ")[0],me=P.name||"[your name]",hook=p.why.slice(0,2).map(w=>w.e).join(" ");
+ if(ty==="follow")return{subj:`Re: Quick question about ${p.s.n}`,body:`Hi ${first},\n\nFollowing up on my note in case it got buried. I'm still keen to learn from how you built ${p.s.n}. Even a two-line pointer would help.\n\nThanks,\n${me}`};
+ if(ty==="thanks")return{subj:`Thank you, ${first}`,body:`Hi ${first},\n\nThank you for making time to speak with me. [Add one specific thing you learned.] I'll act on [your advice] and will share an update.\n\nBest,\n${me}`};
+ return{subj:`Quick question about ${p.s.n}`,body:`Hi ${first},\n\nI'm ${me}. ${hook}\n\nI've been reading about ${p.s.n} (${p.s.sec}) and would love to learn how you got started.\n\nWould you be open to a 15-minute chat, or point me to the right person to talk to about contributing as an intern?\n\nThanks,\n${me}\n\nNot relevant? No need to reply.`}}
+function mk(p){curId=p.id;curTy="intro";if(!T[p.id]){T[p.id]={pid:p.id,name:p.f.n,co:p.s.n,status:"drafted",note:"",d:{}};save()}}
+function drawEmail(){const t=T[curId];if(!t){$("em").innerHTML='<p class="mut">Pick a person on the People tab and tap Draft email.</p>';return}
+ const d=t.d[curTy]=t.d[curTy]||tpl(getP(curId),curTy);
+ $("em").innerHTML=`<h2>Email to ${esc(t.name)}, ${esc(t.co)}</h2><div>${Object.keys(TY).map(k=>`<span class="chip s${k===curTy?" on":""}" data-y="${k}">${TY[k]}</span>`).join("")}</div>
+ <p class="mut">Review and edit. Lines come from your profile and the company facts, so check each is true. Text in [brackets] is yours to fill.</p>
+ <label>Subject</label><input id="es" value="${esc(d.subj)}"><label>Body</label><textarea id="eb" style="min-height:240px">${esc(d.body)}</textarea>
+ <div class="r" style="margin-top:10px"><a class="b" id="ts" target="_blank" rel="noopener">Test-send to myself</a><button class="b g" id="mc">Mark as ${AFTER[curTy]}</button><span class="mut">${P.email?"Test goes to "+esc(P.email)+" only.":"Add your own email on the Profile tab first."}</span></div>`;
+ const up=()=>{d.subj=$("es").value;d.body=$("eb").value;save();$("ts").href=P.email?`mailto:${encodeURIComponent(P.email)}?subject=${encodeURIComponent("[TEST] "+d.subj)}&body=${encodeURIComponent(d.body)}`:"#"};
+ $("es").oninput=up;$("eb").oninput=up;up();
+ $("em").querySelector("div").onclick=e=>{if(e.target.dataset.y){curTy=e.target.dataset.y;drawEmail()}};
+ $("mc").onclick=()=>{t.status=AFTER[curTy];if(curTy==="intro")t.on=new Date().toISOString();save();show("track")}}
+
+// 5. tracker
+const ST=["drafted","contacted","followed up","replied","coffee chat","thanked","no response"];
+function drawTrack(){const v=Object.values(T);$("tt").innerHTML=v.length?"<tr><th>Person</th><th>Company</th><th>Status</th><th>Follow up</th><th>Note</th></tr>"+v.map(t=>{const fu=t.status==="contacted"&&t.on?new Date(new Date(t.on).getTime()+7*864e5).toLocaleDateString():"";
+ return`<tr><td>${esc(t.name)}</td><td>${esc(t.co)}</td><td><select data-k="${t.pid}" style="width:auto">${ST.map(s=>`<option${s===t.status?" selected":""}>${s}</option>`).join("")}</select></td><td class="mut">${fu}</td><td><input data-n="${t.pid}" value="${esc(t.note)}" placeholder="what happened next" style="min-width:180px"></td></tr>`}).join(""):'<tr><td class="mut">No outreach yet.</td></tr>'}
+$("tt").onchange=e=>{const k=e.target.dataset.k;if(k){T[k].status=e.target.value;save();drawTrack()}};
+$("tt").oninput=e=>{const k=e.target.dataset.n;if(k){T[k].note=e.target.value;save()}};
+
+// database
+const nv=DB.filter(s=>s.v).length;
+$("dbn").textContent=`${DB.length} startups, ${people.length} named founders. ${nv} were cross-checked by web search and ${DB.length-nv} are unverified, so every founder and domain must be confirmed before real use.`;
+$("dbt").innerHTML="<tr><th>Startup</th><th>Domain</th><th>Hub</th><th>Focus</th><th>Founders</th><th>Status</th></tr>"+DB.map(s=>`<tr><td>${esc(s.n)}</td><td>${esc(s.d)}</td><td>${esc(s.hub)}</td><td>${esc(s.sec)}</td><td>${esc(s.f.join("; "))}</td><td>${s.v?"cross-checked":"unverified"}</td></tr>`).join("");
+$("dl").onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=[["startup","domain","hub","focus","founder","status"]];
+ DB.forEach(s=>s.f.forEach(f=>rows.push([s.n,s.d,s.hub,s.sec,f,s.v?"cross-checked":"unverified"])));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="startups.csv";document.body.appendChild(a);a.click();a.remove()};
+
+$("cv").value=cv;fill();show("profile");
+</script></body></html>
